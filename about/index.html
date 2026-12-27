@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060a11">
+  <title>尚鸿星球工作室 · 功能介绍与实机画面</title>
+  <meta name="description" content="在浏览器中创造行星、卫星与星系。对照可见光和热红外视图，飞近低轨云海，导出分层贴图或在 Blender 中继续创作。">
+  <meta property="og:title" content="尚鸿星球工作室 · 在浏览器中创造星球">
+  <meta property="og:description" content="从整球放大到云顶，看看同一个世界在不同波段下的样子。">
+  <meta property="og:image" content="https://xiaoshang-bit.github.io/planet-studio/about/images/towers.webp">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="intro.js" defer></script>
+</head>
+<body id="top">
+  <header>
+    <nav class="wrap" aria-label="主导航">
+      <a class="brand" href="#top"><img src="mark.svg" width="37" height="37" alt="">尚鸿星球工作室</a>
+      <a class="section-link" href="#explore">功能巡览</a>
+      <a class="section-link" href="#guide">使用指南</a>
+      <a class="github" href="https://github.com/xiaoshang-bit/planet-studio">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main>
+    <div class="hero">
+      <canvas id="stars" aria-hidden="true"></canvas>
+      <div class="wrap intro">
+        <div class="lead">
+          <p class="eyebrow" lang="en">Planet Studio</p>
+          <h1>创造星球，<br>飞越云海<span>。</span></h1>
+          <p class="summary">在浏览器里塑造山脉与海洋，调节气温和自转。<br class="wide">拉近镜头，看云塔在海面上投下阴影。</p>
+          <div class="actions">
+            <a class="button" href="../">打开工作室 <span aria-hidden="true">↗</span></a>
+            <a class="more" href="#explore">浏览实机画面 <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <section class="observatory" aria-label="澜海的模拟观测">
+          <div class="planet">
+            <div class="track" aria-hidden="true"></div>
+            <img id="world" src="images/visible.webp" width="1200" height="1200" fetchpriority="high" alt="澜海在可见光下的海洋与云系">
+            <div class="stamp">澜海 <span>SEED 817273</span></div>
+          </div>
+          <div class="bands" role="group" aria-label="切换模拟观测视图">
+            <button type="button" aria-pressed="true" data-mode="visible">可见光</button>
+            <button type="button" aria-pressed="false" data-mode="infrared">热红外</button>
+            <button type="button" aria-pressed="false" data-mode="temperature">地表温度</button>
+          </div>
+          <p class="reading" id="reading" aria-live="polite">模拟观测 · 切换视图，对照同一片云海</p>
+          <div class="scale" id="scale" hidden><span></span><i></i><span></span></div>
+        </section>
+      </div>
+    </div>
+    <figure class="panorama">
+      <img src="images/horizon.webp" width="1402" height="459" alt="从澜海低轨望向弧形地平线，白色积云在深蓝海面上投下阴影">
+      <figcaption>澜海<span> / </span>低轨云海</figcaption>
+    </figure>
+    <section class="wrap block" id="explore">
+      <p class="eyebrow">功能巡览</p>
+      <h2>从星系到地表</h2>
+      <div class="tour">
+        <div class="choices" role="group" aria-label="选择功能预览">
+          <button type="button" aria-pressed="true" data-view="studio">
+            <span>编辑一颗星球</span><kbd>N</kbd>
+            <small>随机生成一个世界，拖动旋转。打开「我的星球」里的可编辑示例，可以从「澜海」开始。</small>
+          </button>
+          <button type="button" aria-pressed="false" data-view="towers">
+            <span>靠近云顶</span><kbd>滚轮</kbd>
+            <small>对准有云的区域，滚动滚轮或双指放大。想拍下地平线，可在「导出作品 → Blender」中预览低轨云海和云塔。</small>
+          </button>
+          <button type="button" aria-pressed="false" data-view="jet">
+            <span>追踪气态行星的涡旋</span><kbd>O</kbd>
+            <small>在气态行星上打开观测菜单，比较可见光、风速和涡度，寻找相邻云带之间的旋涡。</small>
+          </button>
+          <button type="button" aria-pressed="false" data-view="atlas">
+            <span>漫游星系</span><kbd>U</kbd>
+            <small>从星图里挑一颗卫星，进入「编辑卫星 → 地表预览 → 看母星」，从地平线仰望它的母星。</small>
+          </button>
+          <button type="button" aria-pressed="false" data-view="life">
+            <span>探索生态链</span>
+            <small>打开生态链图鉴，从海藻出发，沿食物网追踪营养如何传递到鱼群和捕食者。</small>
+          </button>
+        </div>
+        <figure class="preview">
+          <a id="full" href="images/studio.webp" target="_blank" rel="noopener" aria-label="在新标签页中查看原尺寸画面">
+            <img id="shot" loading="lazy" src="images/studio.webp" width="1600" height="900" alt="海洋行星澜海的编辑界面">
+          </a>
+          <figcaption><span id="label" aria-live="polite">澜海 · 行星编辑器</span><span>点击画面放大 ↗</span></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="wrap block guide" id="guide">
+      <div>
+        <p class="eyebrow">使用指南</p>
+        <h2>开始创作</h2>
+        <a class="more" href="../#atlas=51832&amp;form=spiral&amp;companions=4&amp;path=0.1.5&amp;pick=0.1.5.1">从卫星「玉晖」出发 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="answers">
+        <details open>
+          <summary>需要安装软件吗？</summary>
+          <p>使用支持 WebGL 2 的浏览器即可。建议开启硬件加速，第一次打开时请等待地形与云层生成。手机可以双指缩放，点击缩放百分比回到全景。</p>
+        </details>
+        <details>
+          <summary>如何保存作品、换设备继续编辑？</summary>
+          <p>作品默认保存在当前浏览器。选择「保存 → 下载参数」，在另一台设备上通过「我的星球 → 导入参数」打开。修改过的星系需要单独导出星系 JSON。</p>
+        </details>
+        <details>
+          <summary>能导出哪些图像和数据？</summary>
+          <p>在「导出作品」中生成最高 8192 × 8192 的静帧 PNG，或最高 16384 × 8192 的分层贴图，包括透明云层和 16 位高度图。内存有限时建议先试 4K。还可以导出 CSV、JSON，或在观测菜单中下载 FITS 数据。</p>
+        </details>
+        <details>
+          <summary>如何在 Blender 里渲染？</summary>
+          <p>选择「导出作品 → Blender」，分别下载导入插件和星球 ZIP。在 Blender 5.3 中从磁盘安装并启用插件，选择「文件 → 导入 → 尚鸿星球工作室 (.zip)」打开星球包，再按 F12 渲染。</p>
+        </details>
+        <details>
+          <summary>观测图里的温度是怎样得到的？</summary>
+          <p>热红外亮温由地表、云层和大气共同贡献的辐射估算，厚云会遮挡下方海面。地表温度视图则显示模型估算的海陆温度。两者都来自程序生成的星球，仅供创作与演示。</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="#top"><img src="mark.svg" width="30" height="30" alt="">尚鸿星球工作室</a>
+    <a href="../">打开工作室 ↗</a>
+  </footer>
+</body>
+</html>
