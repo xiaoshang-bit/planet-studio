@@ -97,7 +97,9 @@ h2 { font-size: clamp(32px,3.2vw,46px); line-height: 1.4; margin: 16px 0 36px }
 #playFilm svg { width: clamp(50px,5vw,74px); height: auto; padding: clamp(13px,1.45vw,21px); border-radius: 50%; border: 1px solid #ffffff9c; background: #0d172365; backdrop-filter: blur(10px) }
 #playFilm:hover svg { background: #122c42d9; color: var(--mint) }
 #playFilm span { position: absolute; bottom: 5%; left: 4%; font: 13px/1.5 Consolas,monospace; letter-spacing: .04em }
-#shotNote { margin-top: 16px; color: #b4c2d2; font-size: 15px; line-height: 1.8; min-height: 3.6em }
+.film-info { display: flex; align-items: baseline; gap: 14px; margin-top: 16px }
+#fullFilm { color: var(--mint); flex: none; font-size: 14px; padding-block: 6px }
+#shotNote { color: #b4c2d2; font-size: 15px; line-height: 1.8; min-height: 3.6em }
 .chapters { display: grid; align-self: start }
 .chapters button {
   display: flex; gap: 24px; align-items: center; text-align: left;
@@ -166,7 +168,8 @@ footer .brand { font-size: 16px }
   .panorama img { height: 40vw; object-fit: cover }
   .panorama figcaption { font-size: 11px }
   .screening { display: block }
-  #shotNote { font-size: 14px; margin: 12px 0 18px }
+  .film-info { margin: 12px 0 18px }
+  #shotNote { font-size: 14px }
   .chapters { grid-template-columns: 1fr 1fr; gap: 0 14px }
   .chapters button { gap: 6px; font-size: 13px; min-height: 50px }
   .chapters button span { font-size: 11px }

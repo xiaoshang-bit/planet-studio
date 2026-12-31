@@ -10,8 +10,8 @@
   <meta property="og:description" content="从整球放大到云顶，看看同一个世界在不同波段下的样子。">
   <meta property="og:image" content="https://xiaoshang-bit.github.io/planet-studio/about/images/towers.webp">
   <link rel="icon" href="mark.svg">
-  <link rel="stylesheet" href="style.css">
-  <script src="intro.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=3577873ca876">
+  <script src="intro.js?v=80bfd7c5c419" defer></script>
 </head>
 <body id="top">
   <header>
@@ -65,16 +65,19 @@
               <span>1080P　/　31.4 秒</span>
             </button>
           </div>
-          <p id="shotNote" aria-live="polite">七个镜头由工作台渲染。选择镜头，查看对应的场景和拍摄方法。</p>
+          <div class="film-info">
+            <p id="shotNote" aria-live="polite">点播放观看完整短片，或选择单个镜头，了解它的拍摄方法。</p>
+            <button type="button" id="fullFilm" hidden>播放全片 ↗</button>
+          </div>
         </div>
         <div class="chapters" role="group" aria-label="选择镜头播放">
-          <button type="button" data-start="0" aria-pressed="false"><span>00:00.0</span>地平初光</button>
-<button type="button" data-start="5.4" aria-pressed="false"><span>00:05.4</span>掠过大陆</button>
-<button type="button" data-start="8.8" aria-pressed="false"><span>00:08.8</span>昼夜交界</button>
-<button type="button" data-start="13" aria-pressed="false"><span>00:13.0</span>吸积盘</button>
-<button type="button" data-start="16.6" aria-pressed="false"><span>00:16.6</span>大红斑</button>
-<button type="button" data-start="21.4" aria-pressed="false"><span>00:21.4</span>沧澜 · 穿越星环</button>
-<button type="button" data-start="26.4" aria-pressed="false"><span>00:26.4</span>寂岩 · 环形山</button>
+          <button type="button" data-start="0" data-clip="clips/01.mp4" aria-pressed="false"><span>00:00.0</span>地平初光</button>
+<button type="button" data-start="5.4" data-clip="clips/02.mp4" aria-pressed="false"><span>00:05.4</span>掠过大陆</button>
+<button type="button" data-start="8.8" data-clip="clips/03.mp4" aria-pressed="false"><span>00:08.8</span>昼夜交界</button>
+<button type="button" data-start="13" data-clip="clips/04.mp4" aria-pressed="false"><span>00:13.0</span>吸积盘</button>
+<button type="button" data-start="16.6" data-clip="clips/05.mp4" aria-pressed="false"><span>00:16.6</span>大红斑</button>
+<button type="button" data-start="21.4" data-clip="clips/06.mp4" aria-pressed="false"><span>00:21.4</span>沧澜 · 穿越星环</button>
+<button type="button" data-start="26.4" data-clip="clips/07.mp4" aria-pressed="false"><span>00:26.4</span>寂岩 · 环形山</button>
         </div>
       </div>
     </section>

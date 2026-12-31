@@ -14,6 +14,8 @@ const scenes = {
 const byId = id => document.getElementById(id);
 
 const reel = byId('reel');
+const fullSource = reel.src;
+const fullFilm = byId('fullFilm');
 const playFilm = byId('playFilm');
 reel.controls = false;
 playFilm.hidden = false;
@@ -35,22 +37,27 @@ function highlight(index) {
   byId('shotNote').textContent = notes[index];
 }
 function syncChapter() {
+  if (reel.src !== fullSource) return;
   let index = 0;
   while (index+1 < chapters.length && reel.currentTime >= Number(chapters[index+1].dataset.start)) index++;
   highlight(index);
 }
-function playFrom(index) {
+function playFilmSource(index) {
+  const preview = chapters[index];
   playFilm.hidden = true;
   reel.controls = true;
-  reel.currentTime = Number(chapters[index]?.dataset.start || 0);
-  highlight(index);
+  fullFilm.hidden = !preview;
+  // An unbuffered seek can block behind the original stream on mobile.
+  // Request the short clip from byte zero instead.
+  reel.src = preview ? preview.dataset.clip : fullSource;
+  highlight(index ?? 0);
   reel.play().catch(error => {
     if (error.name !== 'AbortError') byId('shotNote').textContent = '请点视频上的播放按钮重试。';
   });
 }
-playFilm.addEventListener('click', () => playFrom(0));
-document.querySelector('.watch').addEventListener('click', () => playFrom(0));
-chapters.forEach((button, index) => button.addEventListener('click', () => playFrom(index)));
+for (const button of [playFilm, fullFilm, document.querySelector('.watch')])
+  button.addEventListener('click', () => playFilmSource());
+chapters.forEach((button, index) => button.addEventListener('click', () => playFilmSource(index)));
 reel.addEventListener('timeupdate', syncChapter);
 reel.addEventListener('playing', syncChapter);
 
