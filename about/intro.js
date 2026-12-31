@@ -13,6 +13,47 @@ const scenes = {
 };
 const byId = id => document.getElementById(id);
 
+const reel = byId('reel');
+const playFilm = byId('playFilm');
+reel.controls = false;
+playFilm.hidden = false;
+const chapters = [...document.querySelectorAll('.chapters button')];
+const notes = [
+  '在「光照 → 低轨太阳」选择「地平初光」，看太阳从云层后探出。',
+  '用侧光掠过海岸。把焦点留在大陆上，观察山脊和云团的投影。',
+  '按住 Alt 拖动光源，让晨昏线扫过海陆。留意夜侧逐渐显现的灯光。',
+  '选择黑洞，拉近吸积盘。调节自旋和观测倾角，看盘面背后的光如何绕过黑洞。',
+  '打开气态行星的观测菜单，在可见光与涡度之间切换，寻找大红斑周围的旋涡。',
+  '开启星环与星球相互投影，转动沧澜，跟随环影越过大陆。',
+  '选择岩质星球，降低光照仰角。环形山的坑壁会先于坑底被照亮。'
+];
+let active = -1;
+function highlight(index) {
+  if (index === active || !chapters[index]) return;
+  active = index;
+  chapters.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+  byId('shotNote').textContent = notes[index];
+}
+function syncChapter() {
+  let index = 0;
+  while (index+1 < chapters.length && reel.currentTime >= Number(chapters[index+1].dataset.start)) index++;
+  highlight(index);
+}
+function playFrom(index) {
+  playFilm.hidden = true;
+  reel.controls = true;
+  reel.currentTime = Number(chapters[index]?.dataset.start || 0);
+  highlight(index);
+  reel.play().catch(error => {
+    if (error.name !== 'AbortError') byId('shotNote').textContent = '请点视频上的播放按钮重试。';
+  });
+}
+playFilm.addEventListener('click', () => playFrom(0));
+document.querySelector('.watch').addEventListener('click', () => playFrom(0));
+chapters.forEach((button, index) => button.addEventListener('click', () => playFrom(index)));
+reel.addEventListener('timeupdate', syncChapter);
+reel.addEventListener('playing', syncChapter);
+
 // Decode before changing the selection so a slow connection never pairs a
 // temperature caption with a visible-light image.
 function switcher(group, image, status, update) {

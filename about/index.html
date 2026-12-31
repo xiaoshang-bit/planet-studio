@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#060a11">
-  <title>尚鸿星球工作室 · 功能介绍与实机画面</title>
-  <meta name="description" content="在浏览器中创造行星、卫星与星系。对照可见光和热红外视图，飞近低轨云海，导出分层贴图或在 Blender 中继续创作。">
-  <meta property="og:title" content="尚鸿星球工作室 · 在浏览器中创造星球">
+  <title>尚鸿星球工作台 V1.0 · 功能介绍与实机短片</title>
+  <meta name="description" content="用七个实渲镜头飞越云海、星环与黑洞吸积盘。在线体验多波段观测，了解怎样在浏览器中生成星球、导出 32K 贴图并接入 Blender。">
+  <meta property="og:title" content="尚鸿星球工作台 · 在浏览器中创造星球">
   <meta property="og:description" content="从整球放大到云顶，看看同一个世界在不同波段下的样子。">
   <meta property="og:image" content="https://xiaoshang-bit.github.io/planet-studio/about/images/towers.webp">
   <link rel="icon" href="mark.svg">
@@ -16,7 +16,8 @@
 <body id="top">
   <header>
     <nav class="wrap" aria-label="主导航">
-      <a class="brand" href="#top"><img src="mark.svg" width="37" height="37" alt="">尚鸿星球工作室</a>
+      <a class="brand" href="#top"><img src="mark.svg" width="37" height="37" alt="">尚鸿星球工作台</a>
+      <a class="section-link" href="#film">实机短片</a>
       <a class="section-link" href="#explore">功能巡览</a>
       <a class="section-link" href="#guide">使用指南</a>
       <a class="github" href="https://github.com/xiaoshang-bit/planet-studio">GitHub <span aria-hidden="true">↗</span></a>
@@ -27,12 +28,12 @@
       <canvas id="stars" aria-hidden="true"></canvas>
       <div class="wrap intro">
         <div class="lead">
-          <p class="eyebrow" lang="en">Planet Studio</p>
+          <p class="eyebrow" lang="en">Planet Workbench <span>V1.0</span></p>
           <h1>创造星球，<br>飞越云海<span>。</span></h1>
           <p class="summary">在浏览器里塑造山脉与海洋，调节气温和自转。<br class="wide">拉近镜头，看云塔在海面上投下阴影。</p>
           <div class="actions">
-            <a class="button" href="../">打开工作室 <span aria-hidden="true">↗</span></a>
-            <a class="more" href="#explore">浏览实机画面 <span aria-hidden="true">↓</span></a>
+            <a class="button" href="../">打开工作台 <span aria-hidden="true">↗</span></a>
+            <a class="more watch" href="#film"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor"/><path fill="currentColor" d="M9 7l8 5-8 5z"/></svg>观看短片</a>
           </div>
         </div>
         <section class="observatory" aria-label="澜海的模拟观测">
@@ -51,8 +52,34 @@
         </section>
       </div>
     </div>
+    <section class="wrap block film" id="film" aria-labelledby="filmTitle">
+      <p class="eyebrow">实机短片</p>
+      <h2 id="filmTitle">从地平线到黑洞</h2>
+      <div class="screening">
+        <div class="player">
+          <div class="film-frame">
+            <video id="reel" controls playsinline muted preload="none" width="1920" height="1080"
+                   poster="images/disk.webp" src="../horizon-a5bce9bcf1c0ce06.mp4" aria-label="尚鸿星球工作台七镜头实渲短片，无声"></video>
+            <button type="button" id="playFilm" aria-label="播放七镜头实渲短片" hidden>
+              <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4.2a1.2 1.2 0 0 1 1.8-1l13 7.8a1.2 1.2 0 0 1 0 2l-13 7.8A1.2 1.2 0 0 1 6 19.8Z"/></svg>
+              <span>1080P　/　31.4 秒</span>
+            </button>
+          </div>
+          <p id="shotNote" aria-live="polite">七个镜头由工作台渲染。选择镜头，查看对应的场景和拍摄方法。</p>
+        </div>
+        <div class="chapters" role="group" aria-label="选择镜头播放">
+          <button type="button" data-start="0" aria-pressed="false"><span>00:00.0</span>地平初光</button>
+<button type="button" data-start="5.4" aria-pressed="false"><span>00:05.4</span>掠过大陆</button>
+<button type="button" data-start="8.8" aria-pressed="false"><span>00:08.8</span>昼夜交界</button>
+<button type="button" data-start="13" aria-pressed="false"><span>00:13.0</span>吸积盘</button>
+<button type="button" data-start="16.6" aria-pressed="false"><span>00:16.6</span>大红斑</button>
+<button type="button" data-start="21.4" aria-pressed="false"><span>00:21.4</span>沧澜 · 穿越星环</button>
+<button type="button" data-start="26.4" aria-pressed="false"><span>00:26.4</span>寂岩 · 环形山</button>
+        </div>
+      </div>
+    </section>
     <figure class="panorama">
-      <img src="images/horizon.webp" width="1402" height="459" alt="从澜海低轨望向弧形地平线，白色积云在深蓝海面上投下阴影">
+      <img loading="lazy" src="images/horizon.webp" width="1402" height="459" alt="从澜海低轨望向弧形地平线，白色积云在深蓝海面上投下阴影">
       <figcaption>澜海<span> / </span>低轨云海</figcaption>
     </figure>
     <section class="wrap block" id="explore">
@@ -66,7 +93,7 @@
           </button>
           <button type="button" aria-pressed="false" data-view="towers">
             <span>靠近云顶</span><kbd>滚轮</kbd>
-            <small>对准有云的区域，滚动滚轮或双指放大。想拍下地平线，可在「导出作品 → Blender」中预览低轨云海和云塔。</small>
+            <small>对准云层，滚动滚轮或双指放大。在「视角」里选「低轨云海」或「云塔」，可以放大查看并保存画面。</small>
           </button>
           <button type="button" aria-pressed="false" data-view="jet">
             <span>追踪气态行星的涡旋</span><kbd>O</kbd>
@@ -98,7 +125,7 @@
       <div class="answers">
         <details open>
           <summary>需要安装软件吗？</summary>
-          <p>使用支持 WebGL 2 的浏览器即可。建议开启硬件加速，第一次打开时请等待地形与云层生成。手机可以双指缩放，点击缩放百分比回到全景。</p>
+          <p>用支持 WebGL 2 的浏览器打开工作台，建议开启硬件加速。首次启动会生成地形和云层，进度到 100% 后点「进入工作台」。开场动画会继续循环，无需等它播完。手机可以双指缩放，点缩放百分比回到全景。</p>
         </details>
         <details>
           <summary>如何保存作品、换设备继续编辑？</summary>
@@ -106,11 +133,11 @@
         </details>
         <details>
           <summary>能导出哪些图像和数据？</summary>
-          <p>在「导出作品」中生成最高 8192 × 8192 的静帧 PNG，或最高 16384 × 8192 的分层贴图，包括透明云层和 16 位高度图。内存有限时建议先试 4K。还可以导出 CSV、JSON，或在观测菜单中下载 FITS 数据。</p>
+          <p>在「导出作品」中生成最高 8192 × 8192 的静帧 PNG，或最高 32K（32768 × 16384）的分层贴图，包括透明云层、法线和 16 位高度图。内存有限时建议先试 4K。还可以导出 CSV、JSON，或在观测菜单中下载 FITS 数据。</p>
         </details>
         <details>
           <summary>如何在 Blender 里渲染？</summary>
-          <p>选择「导出作品 → Blender」，分别下载导入插件和星球 ZIP。在 Blender 5.3 中从磁盘安装并启用插件，选择「文件 → 导入 → 尚鸿星球工作室 (.zip)」打开星球包，再按 F12 渲染。</p>
+          <p>选择「导出作品 → Blender」，分别下载导入插件和星球 ZIP。在 Blender 5.3 中从磁盘安装并启用插件，选择「文件 → 导入 → 尚鸿星球工作台 (.zip)」打开星球包，再按 F12 渲染。</p>
         </details>
         <details>
           <summary>观测图里的温度是怎样得到的？</summary>
@@ -120,8 +147,8 @@
     </section>
   </main>
   <footer class="wrap">
-    <a class="brand" href="#top"><img src="mark.svg" width="30" height="30" alt="">尚鸿星球工作室</a>
-    <a href="../">打开工作室 ↗</a>
+    <a class="brand" href="#top"><img src="mark.svg" width="30" height="30" alt="">尚鸿星球工作台</a>
+    <a href="../">打开工作台 ↗</a>
   </footer>
 </body>
 </html>

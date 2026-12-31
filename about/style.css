@@ -1,7 +1,7 @@
 :root {
   color-scheme: dark;
   --ink: #f1f6fb;
-  --mint: #83ebd3;
+  --mint: #82d8ff;
   --muted: #a5b5c6;
   --line: #263241;
   --bg: #060a11;
@@ -40,14 +40,16 @@ nav,footer { gap: 36px; min-height: 78px; color: #c4cfdb; font-size: 14px; font-
   text-transform: uppercase; letter-spacing: .23em;
 }
 .eyebrow::before { content: ""; width: 32px; height: 1px; background: currentColor }
+.eyebrow span { border-left: 1px solid #56788e; padding-left: 14px; font: 13px/1 Consolas,monospace; letter-spacing: .08em }
 h1 { font-size: clamp(54px,5.7vw,83px); line-height: 1.2; margin: 22px 0; letter-spacing: .012em }
 h1 span { color: var(--mint) }
 .summary { font-size: clamp(16px,1.3vw,19px); line-height: 1.95; color: #b4c2d2; max-width: 24em }
 .actions { gap: 32px; margin-top: 38px }
-.button { background: var(--mint); color: #061a19; border-radius: 8px; padding: 13px 24px; font-weight: 650; gap: 20px }
-.button:hover { background: #b0f8e6; color: #001816 }
+.button { background: var(--mint); color: #07192a; border-radius: 28px; padding: 13px 24px; font-weight: 650; gap: 20px }
+.button:hover { background: #b0eaff; color: #001525 }
 .button span { font-size: 21px; line-height: 1 }
 .more { gap: 12px; font-size: 15px; width: fit-content }
+.watch svg { color: var(--mint) }
 .observatory { text-align: center; min-width: 0 }
 .planet { position: relative; width: min(93%, 560px, 60vh); margin: 0 auto 22px }
 .planet img { position: relative; width: 100%; aspect-ratio: 1 }
@@ -71,7 +73,7 @@ h1 span { color: var(--mint) }
 .bands { justify-content: center; gap: 4px; font-size: 14px }
 .bands button { padding: 8px 18px; color: #becbd9; border-radius: 24px; border: 1px solid transparent }
 .bands button:hover,.choices button:hover { color: var(--mint) }
-.bands button[aria-pressed=true] { color: var(--mint); border-color: #70ecd252; background: #76efd911 }
+.bands button[aria-pressed=true] { color: var(--mint); border-color: #70caec52; background: #76ccef11 }
 .reading { color: #a8bace; font-size: 13px; margin-top: 12px; line-height: 1.6; min-height: 1.6em }
 .observatory { position: relative; padding-bottom: 24px }
 .scale:not([hidden]) { display: flex; align-items: center; justify-content: center; position: absolute; inset: auto 0 0; gap: 10px; color: #b8cbde; font: 12px/1.5 Consolas,monospace }
@@ -86,6 +88,25 @@ h1 span { color: var(--mint) }
 .panorama span { color: var(--mint); padding-inline: 4px }
 .block { padding-block: clamp(60px,7vw,100px) }
 h2 { font-size: clamp(32px,3.2vw,46px); line-height: 1.4; margin: 16px 0 36px }
+.film { border-top: 1px solid var(--line); padding-top: clamp(42px,5vw,72px) }
+.screening { display: grid; grid-template-columns: minmax(0,3fr) minmax(240px,1fr); gap: 4% }
+.player { min-width: 0 }
+.film-frame { position: relative }
+#reel { display: block; width: 100%; height: auto; aspect-ratio: 16/9; border-radius: 14px; background: #000 }
+#playFilm { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 14px; background: linear-gradient(0deg,#040914a0,transparent 32%) }
+#playFilm svg { width: clamp(50px,5vw,74px); height: auto; padding: clamp(13px,1.45vw,21px); border-radius: 50%; border: 1px solid #ffffff9c; background: #0d172365; backdrop-filter: blur(10px) }
+#playFilm:hover svg { background: #122c42d9; color: var(--mint) }
+#playFilm span { position: absolute; bottom: 5%; left: 4%; font: 13px/1.5 Consolas,monospace; letter-spacing: .04em }
+#shotNote { margin-top: 16px; color: #b4c2d2; font-size: 15px; line-height: 1.8; min-height: 3.6em }
+.chapters { display: grid; align-self: start }
+.chapters button {
+  display: flex; gap: 24px; align-items: center; text-align: left;
+  min-height: clamp(48px,4.7vw,67px); color: #dae6f2; border-top: 1px solid var(--line);
+}
+.chapters button:last-child { border-bottom: 1px solid var(--line) }
+.chapters button span { font: 13px Consolas,monospace; color: var(--muted) }
+.chapters button:hover,.chapters button[aria-pressed=true],.chapters [aria-pressed=true] span { color: var(--mint) }
+.chapters [aria-pressed=true] { border-color: var(--mint); background: linear-gradient(90deg,transparent,#57c1ff12) }
 .tour { display: grid; gap: 5%; grid-template-columns: 29% 66%; align-items: start }
 .choices button {
   padding: 20px 0; border-top: 1px solid var(--line); display: grid;
@@ -144,11 +165,16 @@ footer .brand { font-size: 16px }
   .wide { display: inline }
   .panorama img { height: 40vw; object-fit: cover }
   .panorama figcaption { font-size: 11px }
+  .screening { display: block }
+  #shotNote { font-size: 14px; margin: 12px 0 18px }
+  .chapters { grid-template-columns: 1fr 1fr; gap: 0 14px }
+  .chapters button { gap: 6px; font-size: 13px; min-height: 50px }
+  .chapters button span { font-size: 11px }
   .tour,.guide { display: flex; flex-direction: column; gap: 24px }
   h2 { margin: 10px 0 22px; font-size: 30px }
   .choices { display: flex; flex-wrap: wrap; gap: 6px; width: 100% }
   .choices button,.choices button:last-child { display: block; width: auto; font-size: 14px; padding: 7px 11px; border: 1px solid var(--line); border-radius: 6px }
-  .choices button[aria-pressed=true] { border-color: #83ebd380; background: #76efd911 }
+  .choices button[aria-pressed=true] { border-color: #82d8ff80; background: #76ccef11 }
   .choices button kbd,.choices [aria-pressed=true] small { display: none }
   #mobileTip { font-size: 14px; color: var(--muted); line-height: 1.8; min-height: 5.4em; margin-top: 10px }
   .preview { width: 100% }
@@ -166,4 +192,5 @@ footer .brand { font-size: 16px }
   .actions { gap: 14px }
   .button { padding: 10px 13px }
   .bands button { padding: 7px 10px }
+  .chapters button { align-items: flex-start; flex-direction: column; justify-content: center; gap: 2px; min-height: 58px }
 }
