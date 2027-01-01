@@ -11,7 +11,7 @@
   <meta property="og:image" content="https://xiaoshang-bit.github.io/planet-studio/about/images/towers.webp">
   <link rel="icon" href="mark.svg">
   <link rel="stylesheet" href="style.css?v=3577873ca876">
-  <script src="intro.js?v=80bfd7c5c419" defer></script>
+  <script src="intro.js?v=3f10fc7ea676" defer></script>
 </head>
 <body id="top">
   <header>
@@ -87,7 +87,7 @@
     </figure>
     <section class="wrap block" id="explore">
       <p class="eyebrow">功能巡览</p>
-      <h2>从星系到地表</h2>
+      <h2>从轨道到地表</h2>
       <div class="tour">
         <div class="choices" role="group" aria-label="选择功能预览">
           <button type="button" aria-pressed="true" data-view="studio">
@@ -101,10 +101,6 @@
           <button type="button" aria-pressed="false" data-view="jet">
             <span>追踪气态行星的涡旋</span><kbd>O</kbd>
             <small>在气态行星上打开观测菜单，比较可见光、风速和涡度，寻找相邻云带之间的旋涡。</small>
-          </button>
-          <button type="button" aria-pressed="false" data-view="atlas">
-            <span>漫游星系</span><kbd>U</kbd>
-            <small>从星图里挑一颗卫星，进入「编辑卫星 → 地表预览 → 看母星」，从地平线仰望它的母星。</small>
           </button>
           <button type="button" aria-pressed="false" data-view="life">
             <span>探索生态链</span>
@@ -123,7 +119,7 @@
       <div>
         <p class="eyebrow">使用指南</p>
         <h2>开始创作</h2>
-        <a class="more" href="../#atlas=51832&amp;form=spiral&amp;companions=4&amp;path=0.1.5&amp;pick=0.1.5.1">从卫星「玉晖」出发 <span aria-hidden="true">↗</span></a>
+        <a class="more" href="../">打开星球工作台 <span aria-hidden="true">↗</span></a>
       </div>
       <div class="answers">
         <details open>
@@ -132,11 +128,12 @@
         </details>
         <details>
           <summary>如何保存作品、换设备继续编辑？</summary>
-          <p>作品默认保存在当前浏览器。选择「保存 → 下载参数」，在另一台设备上通过「我的星球 → 导入参数」打开。修改过的星系需要单独导出星系 JSON。</p>
+          <p>作品默认保存在当前浏览器。选择「保存 → 下载参数」，在另一台设备上通过「我的星球 → 导入参数」打开。</p>
         </details>
         <details>
           <summary>能导出哪些图像和数据？</summary>
-          <p>在「导出作品」中生成最高 8192 × 8192 的静帧 PNG，或最高 32K（32768 × 16384）的分层贴图，包括透明云层、法线和 16 位高度图。内存有限时建议先试 4K。还可以导出 CSV、JSON，或在观测菜单中下载 FITS 数据。</p>
+          <p>在「导出作品」中生成最高 8192 × 8192 的静帧 PNG，或最高 32K 的材质贴图。星环材质默认是 16∶1 的横向条带，可配套导出不透明度和光学厚度，也可勾选多个图层打包为 ZIP。内存有限时建议先试 4K。</p>
+          <p>科学贴图使用模拟观测数据。按行星类型选择温度、云顶高度、植被指数或风场等图层，再选 16 位灰度或 RGB 伪彩色。还可以导出 CSV、JSON，或在观测菜单中下载 FITS 数据。</p>
         </details>
         <details>
           <summary>如何在 Blender 里渲染？</summary>

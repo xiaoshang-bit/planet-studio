@@ -8,7 +8,6 @@ const scenes = {
   studio: '澜海 · 行星编辑器',
   towers: '澜海 · 低轨云塔',
   jet: '松珀 · 气态行星云带',
-  atlas: '星系漫游 · 三维星图',
   life: '生态链图鉴 · 食物网'
 };
 const byId = id => document.getElementById(id);
